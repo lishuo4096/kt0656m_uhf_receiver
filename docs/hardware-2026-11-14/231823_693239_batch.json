@@ -1,0 +1,765 @@
+[
+  {
+    "request": {
+      "name": "mcu_serial_open",
+      "arguments": {
+        "port": "COM22",
+        "baud": 115200
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已打开 COM22：115200 8N1\nDTR=false  RTS=false（默认都不拉 —— 板子的自动复位电路若把 DTR 接 RESET，拉了会把目标按住）\n设备：PowerWriter Serial Port [0d28:0204]  ARM / mbed / DAPLink 的 CDC 串口\n句柄留在宿主进程里（pid 24156），后续 tx/rx 直接复用。\n\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:2000` 看目标在说什么。",
+      "open": {
+        "dataBits": 8,
+        "port": "COM22",
+        "id": "1",
+        "baud": 115200,
+        "stopBits": "One",
+        "dtr": false,
+        "parity": "None",
+        "ok": true,
+        "rts": false
+      },
+      "device": {
+        "port": "COM22",
+        "label": "PowerWriter Serial Port",
+        "service": "usbser",
+        "manufacturer": "ICWORKSHOP Technology (Shenzhen) Co., Ltd.",
+        "instanceId": "USB\\VID_0D28&PID_0204&MI_01\\A&17CC412D&0&0001",
+        "status": "OK",
+        "vidpid": "0d28:0204",
+        "vid": "0d28",
+        "pid": "0204",
+        "kind": "usb",
+        "vendor": "ARM / mbed",
+        "bridge": "DAPLink 的 CDC 串口",
+        "note": "DAPLink 复合设备里的串口子接口。**驱动不正常时它根本不会出现**（要装 mbedserial 驱动）。"
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "freq 1 630000",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：15 字节  \"freq 1 630000\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 15,
+      "sent": "freq 1 630000\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "freq 2 630000",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：15 字节  \"freq 2 630000\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 15,
+      "sent": "freq 2 630000\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_rx",
+      "arguments": {
+        "port": "COM22",
+        "timeoutMs": 700,
+        "maxText": 3000
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "读 COM22：2 轮，842 ms 窗口\n48 字节（等了 842 ms）\n文本（不可打印字符保持原样，控制字符已转义）：\nfreq 1 630000\\r\nOK freq\\r\nfreq 2 630000\\r\nOK freq\\r\n",
+      "bytes": 48,
+      "text": "freq 1 630000\r\nOK freq\r\nfreq 2 630000\r\nOK freq\r\n",
+      "rounds": 2,
+      "hitUntil": false,
+      "waitedMs": 842
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "diag 1",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：8 字节  \"diag 1\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 8,
+      "sent": "diag 1\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "diag 2",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：8 字节  \"diag 2\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 8,
+      "sent": "diag 2\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "status",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：8 字节  \"status\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 8,
+      "sent": "status\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_rx",
+      "arguments": {
+        "port": "COM22",
+        "timeoutMs": 500,
+        "maxText": 5000
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "读 COM22：1 轮，559 ms 窗口\n646 字节（等了 559 ms）\n文本（不可打印字符保持原样，控制字符已转义）：\ndiag 1\\r\nOK ch=1 id=4B54 rev=11 pll=2D afc=0 sai=26/11/0A irq=0 io_errors=0\\r\nOK diag\\r\ndiag 2\\r\nOK ch=2 id=4B54 rev=11 pll=2D afc=0 sai=36/00/09 irq=0 io_errors=0\\r\nOK diag\\r\nstatus\\r\nOK audio=ready format=96000/24 amp=1 hp_raw=1 hp_stable=1 rx_overflow=0 tx_overflow=0 uart_errors=0 led_errors=0\\r\nOK ch=1 state=FIXED online=1 enabled=1 uid=0000 freq=630000 idx=0 pilot=0 aux=0 rssi=18 snr=42 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0\\r\nOK ch=2 state=FIXED online=1 enabled=1 uid=0000 freq=630000 idx=0 pilot=0 aux=0 rssi=18 snr=41 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0\\r\n",
+      "bytes": 646,
+      "text": "diag 1\r\nOK ch=1 id=4B54 rev=11 pll=2D afc=0 sai=26/11/0A irq=0 io_errors=0\r\nOK diag\r\ndiag 2\r\nOK ch=2 id=4B54 rev=11 pll=2D afc=0 sai=36/00/09 irq=0 io_errors=0\r\nOK diag\r\nstatus\r\nOK audio=ready format=96000/24 amp=1 hp_raw=1 hp_stable=1 rx_overflow=0 tx_overflow=0 uart_errors=0 led_errors=0\r\nOK ch=1 state=FIXED online=1 enabled=1 uid=0000 freq=630000 idx=0 pilot=0 aux=0 rssi=18 snr=42 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0\r\nOK ch=2 state=FIXED online=1 enabled=1 uid=0000 freq=630000 idx=0 pilot=0 aux=0 rssi=18 snr=41 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0\r\n",
+      "rounds": 1,
+      "hitUntil": false,
+      "waitedMs": 559
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "freq 1 650000",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：15 字节  \"freq 1 650000\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 15,
+      "sent": "freq 1 650000\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "freq 2 650000",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：15 字节  \"freq 2 650000\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 15,
+      "sent": "freq 2 650000\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_rx",
+      "arguments": {
+        "port": "COM22",
+        "timeoutMs": 700,
+        "maxText": 3000
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "读 COM22：2 轮，821 ms 窗口\n48 字节（等了 821 ms）\n文本（不可打印字符保持原样，控制字符已转义）：\nfreq 1 650000\\r\nOK freq\\r\nfreq 2 650000\\r\nOK freq\\r\n",
+      "bytes": 48,
+      "text": "freq 1 650000\r\nOK freq\r\nfreq 2 650000\r\nOK freq\r\n",
+      "rounds": 2,
+      "hitUntil": false,
+      "waitedMs": 821
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "diag 1",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：8 字节  \"diag 1\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 8,
+      "sent": "diag 1\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "diag 2",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：8 字节  \"diag 2\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 8,
+      "sent": "diag 2\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "status",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：8 字节  \"status\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 8,
+      "sent": "status\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_rx",
+      "arguments": {
+        "port": "COM22",
+        "timeoutMs": 500,
+        "maxText": 5000
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "读 COM22：1 轮，561 ms 窗口\n646 字节（等了 561 ms）\n文本（不可打印字符保持原样，控制字符已转义）：\ndiag 1\\r\nOK ch=1 id=4B54 rev=11 pll=2D afc=0 sai=26/11/0A irq=0 io_errors=0\\r\nOK diag\\r\ndiag 2\\r\nOK ch=2 id=4B54 rev=11 pll=2D afc=0 sai=36/00/09 irq=0 io_errors=0\\r\nOK diag\\r\nstatus\\r\nOK audio=ready format=96000/24 amp=1 hp_raw=1 hp_stable=1 rx_overflow=0 tx_overflow=0 uart_errors=0 led_errors=0\\r\nOK ch=1 state=FIXED online=1 enabled=1 uid=0000 freq=650000 idx=0 pilot=0 aux=0 rssi=12 snr=41 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0\\r\nOK ch=2 state=FIXED online=1 enabled=1 uid=0000 freq=650000 idx=0 pilot=0 aux=0 rssi=12 snr=44 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0\\r\n",
+      "bytes": 646,
+      "text": "diag 1\r\nOK ch=1 id=4B54 rev=11 pll=2D afc=0 sai=26/11/0A irq=0 io_errors=0\r\nOK diag\r\ndiag 2\r\nOK ch=2 id=4B54 rev=11 pll=2D afc=0 sai=36/00/09 irq=0 io_errors=0\r\nOK diag\r\nstatus\r\nOK audio=ready format=96000/24 amp=1 hp_raw=1 hp_stable=1 rx_overflow=0 tx_overflow=0 uart_errors=0 led_errors=0\r\nOK ch=1 state=FIXED online=1 enabled=1 uid=0000 freq=650000 idx=0 pilot=0 aux=0 rssi=12 snr=41 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0\r\nOK ch=2 state=FIXED online=1 enabled=1 uid=0000 freq=650000 idx=0 pilot=0 aux=0 rssi=12 snr=44 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0\r\n",
+      "rounds": 1,
+      "hitUntil": false,
+      "waitedMs": 561
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "freq 1 660000",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：15 字节  \"freq 1 660000\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 15,
+      "sent": "freq 1 660000\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "freq 2 660000",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：15 字节  \"freq 2 660000\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 15,
+      "sent": "freq 2 660000\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_rx",
+      "arguments": {
+        "port": "COM22",
+        "timeoutMs": 700,
+        "maxText": 3000
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "读 COM22：2 轮，812 ms 窗口\n48 字节（等了 812 ms）\n文本（不可打印字符保持原样，控制字符已转义）：\nfreq 1 660000\\r\nOK freq\\r\nfreq 2 660000\\r\nOK freq\\r\n",
+      "bytes": 48,
+      "text": "freq 1 660000\r\nOK freq\r\nfreq 2 660000\r\nOK freq\r\n",
+      "rounds": 2,
+      "hitUntil": false,
+      "waitedMs": 812
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "diag 1",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：8 字节  \"diag 1\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 8,
+      "sent": "diag 1\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "diag 2",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：8 字节  \"diag 2\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 8,
+      "sent": "diag 2\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "status",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：8 字节  \"status\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 8,
+      "sent": "status\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_rx",
+      "arguments": {
+        "port": "COM22",
+        "timeoutMs": 500,
+        "maxText": 5000
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "读 COM22：1 轮，557 ms 窗口\n646 字节（等了 557 ms）\n文本（不可打印字符保持原样，控制字符已转义）：\ndiag 1\\r\nOK ch=1 id=4B54 rev=11 pll=2D afc=0 sai=26/11/0A irq=0 io_errors=0\\r\nOK diag\\r\ndiag 2\\r\nOK ch=2 id=4B54 rev=11 pll=2D afc=0 sai=36/00/09 irq=0 io_errors=0\\r\nOK diag\\r\nstatus\\r\nOK audio=ready format=96000/24 amp=1 hp_raw=1 hp_stable=1 rx_overflow=0 tx_overflow=0 uart_errors=0 led_errors=0\\r\nOK ch=1 state=FIXED online=1 enabled=1 uid=0000 freq=660000 idx=0 pilot=0 aux=0 rssi=21 snr=39 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0\\r\nOK ch=2 state=FIXED online=1 enabled=1 uid=0000 freq=660000 idx=0 pilot=0 aux=0 rssi=24 snr=30 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0\\r\n",
+      "bytes": 646,
+      "text": "diag 1\r\nOK ch=1 id=4B54 rev=11 pll=2D afc=0 sai=26/11/0A irq=0 io_errors=0\r\nOK diag\r\ndiag 2\r\nOK ch=2 id=4B54 rev=11 pll=2D afc=0 sai=36/00/09 irq=0 io_errors=0\r\nOK diag\r\nstatus\r\nOK audio=ready format=96000/24 amp=1 hp_raw=1 hp_stable=1 rx_overflow=0 tx_overflow=0 uart_errors=0 led_errors=0\r\nOK ch=1 state=FIXED online=1 enabled=1 uid=0000 freq=660000 idx=0 pilot=0 aux=0 rssi=21 snr=39 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0\r\nOK ch=2 state=FIXED online=1 enabled=1 uid=0000 freq=660000 idx=0 pilot=0 aux=0 rssi=24 snr=30 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0\r\n",
+      "rounds": 1,
+      "hitUntil": false,
+      "waitedMs": 557
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "freq 1 670000",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：15 字节  \"freq 1 670000\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 15,
+      "sent": "freq 1 670000\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "freq 2 670000",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：15 字节  \"freq 2 670000\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 15,
+      "sent": "freq 2 670000\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_rx",
+      "arguments": {
+        "port": "COM22",
+        "timeoutMs": 700,
+        "maxText": 3000
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "读 COM22：2 轮，810 ms 窗口\n48 字节（等了 810 ms）\n文本（不可打印字符保持原样，控制字符已转义）：\nfreq 1 670000\\r\nOK freq\\r\nfreq 2 670000\\r\nOK freq\\r\n",
+      "bytes": 48,
+      "text": "freq 1 670000\r\nOK freq\r\nfreq 2 670000\r\nOK freq\r\n",
+      "rounds": 2,
+      "hitUntil": false,
+      "waitedMs": 810
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "diag 1",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：8 字节  \"diag 1\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 8,
+      "sent": "diag 1\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "diag 2",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：8 字节  \"diag 2\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 8,
+      "sent": "diag 2\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "status",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：8 字节  \"status\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 8,
+      "sent": "status\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_rx",
+      "arguments": {
+        "port": "COM22",
+        "timeoutMs": 500,
+        "maxText": 5000
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "读 COM22：1 轮，562 ms 窗口\n646 字节（等了 562 ms）\n文本（不可打印字符保持原样，控制字符已转义）：\ndiag 1\\r\nOK ch=1 id=4B54 rev=11 pll=2D afc=0 sai=26/11/0A irq=0 io_errors=0\\r\nOK diag\\r\ndiag 2\\r\nOK ch=2 id=4B54 rev=11 pll=2D afc=0 sai=36/00/09 irq=0 io_errors=0\\r\nOK diag\\r\nstatus\\r\nOK audio=ready format=96000/24 amp=1 hp_raw=1 hp_stable=1 rx_overflow=0 tx_overflow=0 uart_errors=0 led_errors=0\\r\nOK ch=1 state=FIXED online=1 enabled=1 uid=0000 freq=670000 idx=0 pilot=0 aux=0 rssi=12 snr=36 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0\\r\nOK ch=2 state=FIXED online=1 enabled=1 uid=0000 freq=670000 idx=0 pilot=0 aux=0 rssi=12 snr=36 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0\\r\n",
+      "bytes": 646,
+      "text": "diag 1\r\nOK ch=1 id=4B54 rev=11 pll=2D afc=0 sai=26/11/0A irq=0 io_errors=0\r\nOK diag\r\ndiag 2\r\nOK ch=2 id=4B54 rev=11 pll=2D afc=0 sai=36/00/09 irq=0 io_errors=0\r\nOK diag\r\nstatus\r\nOK audio=ready format=96000/24 amp=1 hp_raw=1 hp_stable=1 rx_overflow=0 tx_overflow=0 uart_errors=0 led_errors=0\r\nOK ch=1 state=FIXED online=1 enabled=1 uid=0000 freq=670000 idx=0 pilot=0 aux=0 rssi=12 snr=36 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0\r\nOK ch=2 state=FIXED online=1 enabled=1 uid=0000 freq=670000 idx=0 pilot=0 aux=0 rssi=12 snr=36 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0\r\n",
+      "rounds": 1,
+      "hitUntil": false,
+      "waitedMs": 562
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "freq 1 690000",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：15 字节  \"freq 1 690000\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 15,
+      "sent": "freq 1 690000\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "freq 2 690000",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：15 字节  \"freq 2 690000\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 15,
+      "sent": "freq 2 690000\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_rx",
+      "arguments": {
+        "port": "COM22",
+        "timeoutMs": 700,
+        "maxText": 3000
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "读 COM22：2 轮，815 ms 窗口\n48 字节（等了 815 ms）\n文本（不可打印字符保持原样，控制字符已转义）：\nfreq 1 690000\\r\nOK freq\\r\nfreq 2 690000\\r\nOK freq\\r\n",
+      "bytes": 48,
+      "text": "freq 1 690000\r\nOK freq\r\nfreq 2 690000\r\nOK freq\r\n",
+      "rounds": 2,
+      "hitUntil": false,
+      "waitedMs": 815
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "diag 1",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：8 字节  \"diag 1\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 8,
+      "sent": "diag 1\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "diag 2",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：8 字节  \"diag 2\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 8,
+      "sent": "diag 2\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "status",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：8 字节  \"status\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 8,
+      "sent": "status\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_rx",
+      "arguments": {
+        "port": "COM22",
+        "timeoutMs": 500,
+        "maxText": 5000
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "读 COM22：1 轮，561 ms 窗口\n646 字节（等了 561 ms）\n文本（不可打印字符保持原样，控制字符已转义）：\ndiag 1\\r\nOK ch=1 id=4B54 rev=11 pll=2D afc=0 sai=26/11/0A irq=0 io_errors=0\\r\nOK diag\\r\ndiag 2\\r\nOK ch=2 id=4B54 rev=11 pll=2D afc=0 sai=36/00/09 irq=0 io_errors=0\\r\nOK diag\\r\nstatus\\r\nOK audio=ready format=96000/24 amp=1 hp_raw=1 hp_stable=1 rx_overflow=0 tx_overflow=0 uart_errors=0 led_errors=0\\r\nOK ch=1 state=FIXED online=1 enabled=1 uid=0000 freq=690000 idx=0 pilot=0 aux=0 rssi=24 snr=85 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0\\r\nOK ch=2 state=FIXED online=1 enabled=1 uid=0000 freq=690000 idx=0 pilot=0 aux=0 rssi=18 snr=65 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0\\r\n",
+      "bytes": 646,
+      "text": "diag 1\r\nOK ch=1 id=4B54 rev=11 pll=2D afc=0 sai=26/11/0A irq=0 io_errors=0\r\nOK diag\r\ndiag 2\r\nOK ch=2 id=4B54 rev=11 pll=2D afc=0 sai=36/00/09 irq=0 io_errors=0\r\nOK diag\r\nstatus\r\nOK audio=ready format=96000/24 amp=1 hp_raw=1 hp_stable=1 rx_overflow=0 tx_overflow=0 uart_errors=0 led_errors=0\r\nOK ch=1 state=FIXED online=1 enabled=1 uid=0000 freq=690000 idx=0 pilot=0 aux=0 rssi=24 snr=85 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0\r\nOK ch=2 state=FIXED online=1 enabled=1 uid=0000 freq=690000 idx=0 pilot=0 aux=0 rssi=18 snr=65 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0\r\n",
+      "rounds": 1,
+      "hitUntil": false,
+      "waitedMs": 561
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "freq 1 660000",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：15 字节  \"freq 1 660000\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 15,
+      "sent": "freq 1 660000\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "freq 2 660000",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：15 字节  \"freq 2 660000\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 15,
+      "sent": "freq 2 660000\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_rx",
+      "arguments": {
+        "port": "COM22",
+        "timeoutMs": 700,
+        "maxText": 3000
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "读 COM22：2 轮，829 ms 窗口\n48 字节（等了 829 ms）\n文本（不可打印字符保持原样，控制字符已转义）：\nfreq 1 660000\\r\nOK freq\\r\nfreq 2 660000\\r\nOK freq\\r\n",
+      "bytes": 48,
+      "text": "freq 1 660000\r\nOK freq\r\nfreq 2 660000\r\nOK freq\r\n",
+      "rounds": 2,
+      "hitUntil": false,
+      "waitedMs": 829
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "diag 1",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：8 字节  \"diag 1\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 8,
+      "sent": "diag 1\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "diag 2",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：8 字节  \"diag 2\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 8,
+      "sent": "diag 2\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "status",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：8 字节  \"status\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 8,
+      "sent": "status\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_rx",
+      "arguments": {
+        "port": "COM22",
+        "timeoutMs": 500,
+        "maxText": 5000
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "读 COM22：1 轮，569 ms 窗口\n646 字节（等了 569 ms）\n文本（不可打印字符保持原样，控制字符已转义）：\ndiag 1\\r\nOK ch=1 id=4B54 rev=11 pll=2D afc=0 sai=26/11/0A irq=0 io_errors=0\\r\nOK diag\\r\ndiag 2\\r\nOK ch=2 id=4B54 rev=11 pll=2D afc=0 sai=36/00/09 irq=0 io_errors=0\\r\nOK diag\\r\nstatus\\r\nOK audio=ready format=96000/24 amp=1 hp_raw=1 hp_stable=1 rx_overflow=0 tx_overflow=0 uart_errors=0 led_errors=0\\r\nOK ch=1 state=FIXED online=1 enabled=1 uid=0000 freq=660000 idx=0 pilot=0 aux=0 rssi=21 snr=38 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0\\r\nOK ch=2 state=FIXED online=1 enabled=1 uid=0000 freq=660000 idx=0 pilot=0 aux=0 rssi=24 snr=31 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0\\r\n",
+      "bytes": 646,
+      "text": "diag 1\r\nOK ch=1 id=4B54 rev=11 pll=2D afc=0 sai=26/11/0A irq=0 io_errors=0\r\nOK diag\r\ndiag 2\r\nOK ch=2 id=4B54 rev=11 pll=2D afc=0 sai=36/00/09 irq=0 io_errors=0\r\nOK diag\r\nstatus\r\nOK audio=ready format=96000/24 amp=1 hp_raw=1 hp_stable=1 rx_overflow=0 tx_overflow=0 uart_errors=0 led_errors=0\r\nOK ch=1 state=FIXED online=1 enabled=1 uid=0000 freq=660000 idx=0 pilot=0 aux=0 rssi=21 snr=38 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0\r\nOK ch=2 state=FIXED online=1 enabled=1 uid=0000 freq=660000 idx=0 pilot=0 aux=0 rssi=24 snr=31 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0\r\n",
+      "rounds": 1,
+      "hitUntil": false,
+      "waitedMs": 569
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_close",
+      "arguments": {
+        "port": "COM22"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已关闭：COM22\n宿主里已没有打开的口 —— 空闲 20 分钟后它会自己退出，也可以用 `action:\"shutdown\"` 立刻收掉。",
+      "closed": [
+        "COM22"
+      ],
+      "open": []
+    }
+  }
+]

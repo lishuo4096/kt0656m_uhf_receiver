@@ -1,0 +1,22 @@
+{
+  "ok": false,
+  "code": "open-failed",
+  "message": "打开 COM22 失败：口 COM22 打不开：**被别的程序占着**（拒绝访问）。先把占用者关掉 —— IDE 的串口终端、厂商上位机、或上一次没收干净的会话。\n串口宿主：pid 26992（C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1112-737-0_26.1112.737.0_x64__3k8sg7r9htsxt/dependencies/native/powershell/pwsh.exe）\n排查顺序：① 口被别的程序占着（IDE 串口终端 / 厂商上位机 / 上一次没收干净的会话）—— 这是最常见的；② 口号变了（重新插拔 USB 会换号）；③ 驱动没装。",
+  "port": {
+    "port": "COM22",
+    "label": "PowerWriter Serial Port",
+    "service": "usbser",
+    "manufacturer": "ICWORKSHOP Technology (Shenzhen) Co., Ltd.",
+    "instanceId": "USB\\VID_0D28&PID_0204&MI_01\\A&17CC412D&0&0001",
+    "status": "OK",
+    "vidpid": "0d28:0204",
+    "vid": "0d28",
+    "pid": "0204",
+    "kind": "usb",
+    "vendor": "ARM / mbed",
+    "bridge": "DAPLink 的 CDC 串口",
+    "note": "DAPLink 复合设备里的串口子接口。**驱动不正常时它根本不会出现**（要装 mbedserial 驱动）。"
+  },
+  "error": "口 COM22 打不开：**被别的程序占着**（拒绝访问）。先把占用者关掉 —— IDE 的串口终端、厂商上位机、或上一次没收干净的会话。"
+}
+

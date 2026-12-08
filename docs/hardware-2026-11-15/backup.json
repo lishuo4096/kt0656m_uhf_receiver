@@ -1,0 +1,1 @@
+[{"name": "mcu_ocd", "arguments": {"target": "py32f071", "probe": "68D7669158B29F8D73FB24D3C20723F6", "speed": 500, "cmds": ["dump_image {C:/Users/lishuo/Desktop/Vscode/Embedded/EIDE/UHF_MIC_RX/docs/hardware-2026-11-15/before-amp-test.bin} 0x08000000 0x20000"]}}]

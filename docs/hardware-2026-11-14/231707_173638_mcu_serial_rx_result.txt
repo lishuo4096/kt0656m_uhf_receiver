@@ -1,0 +1,7 @@
+{
+  "ok": false,
+  "code": "rx-failed",
+  "message": "读 COM22 失败：口 COM22 没有在这个宿主里打开。已打开：(当前没有打开任何口)\n串口宿主：pid 23592（C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1112-737-0_26.1112.737.0_x64__3k8sg7r9htsxt/dependencies/native/powershell/pwsh.exe）\n若提示「口没有打开」，先 `mcu_serial_open`。",
+  "error": "口 COM22 没有在这个宿主里打开。已打开：(当前没有打开任何口)"
+}
+

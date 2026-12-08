@@ -1,0 +1,23 @@
+
+OK UHF_MIC_RX 1.0 reset=0x20000003 UART4=115200/8N1
+EVT ch=1 SCAN
+EVT 
+OK UHF_MIC_RX 1.0 reset=0x10000003 UART4=115200/8N1
+EVT ch=1 SCAN
+EVT ch=2 SCAN
+OK init config=defaults audio=ready
+OK AMP_TEST boot-default=on PA4=PDB; amp off still available
+status
+OK audio=ready format=96000/24 amp=1 amp_pin=1 hp_raw=1 hp_stable=1 rx_overflow=0 tx_overflow=0 uart_errors=0 led_errors=0
+OK ch=1 state=SCAN online=1 enabled=1 uid=0000 freq=632000 idx=0 pilot=0 aux=0 rssi=12 snr=84 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0
+OK ch=2 state=SCAN online=1 enabled=1 uid=0000 freq=632000 idx=0 pilot=0 aux=0 rssi=12 snr=84 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0
+
+OK UHF_MIC_RX 1.0 reset=0x10000003 UART4=115200/8N1
+EVT ch=1 SCAN
+EVT ch=2 SCAN
+OK init config=defaults audio=ready
+OK AMP_TEST boot-default=on PA4=PDB; amp off still available
+status
+OK audio=ready format=96000/24 amp=1 amp_pin=1 hp_raw=1 hp_stable=1 rx_overflow=0 tx_overflow=0 uart_errors=0 led_errors=0
+OK ch=1 state=SCAN online=1 enabled=1 uid=0000 freq=632250 idx=0 pilot=0 aux=0 rssi=12 snr=84 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0
+OK ch=2 state=SCAN online=1 enabled=1 uid=0000 freq=632500 idx=0 pilot=0 aux=0 rssi=126 snr=84 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=1 io_errors=0 tune_errors=0

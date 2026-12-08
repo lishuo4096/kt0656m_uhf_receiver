@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "message": "● DAPLink (mbed / ARM Ltd)  [0d28:0204]  可用\n  序列号    ：68D7669158B29F8D73FB24D3C20723F6\n  序列号可用  ：是（可用作 adapter serial）\n  接口 cfg ：interface/cmsis-dap.cfg\n  驱动     ：正常（Service=usbccgp）\n  实例     ：USB\\VID_0D28&PID_0204\\68D7669158B29F8D73FB24D3C20723F6\n  指名参数   ：probe: \"68D7669158B29F8D73FB24D3C20723F6\"\n    └ 子接口 3：#PW_WINUSB_CMSIS-DAP\n    └ 子接口 0：USB 输入设备\n    └ 子接口 1：PowerWriter Serial Port (COM22)\n    · 标准 CMSIS-DAP，Windows 上走 hidapi 后端。序列号是 32 位十六进制串，可直接用于 adapter serial。\n\n还没有记住默认探针；当全机只有唯一可用探针时会自动定下并写入 defaults.json。",
+  "probes": [
+    {
+      "vidpid": "0d28:0204",
+      "instanceId": "USB\\VID_0D28&PID_0204\\68D7669158B29F8D73FB24D3C20723F6",
+      "name": "USB Composite Device",
+      "manufacturer": "(标准 USB 主控制器)",
+      "service": "usbccgp",
+      "status": "OK",
+      "errorCode": 0,
+      "errorText": "正常",
+      "kind": "cmsis-dap",
+      "label": "DAPLink (mbed / ARM Ltd)",
+      "interfaceCfg": "interface/cmsis-dap.cfg",
+      "transports": [
+        "swd",
+        "jtag"
+      ],
+      "backend": "hid",
+      "serial": "68D7669158B29F8D73FB24D3C20723F6",
+      "serialUsable": true,
+      "note": "标准 CMSIS-DAP，Windows 上走 hidapi 后端。序列号是 32 位十六进制串，可直接用于 adapter serial。",
+      "children": [
+        {
+          "instanceId": "USB\\VID_0D28&PID_0204&MI_03\\A&17CC412D&0&0003",
+          "name": "#PW_WINUSB_CMSIS-DAP",
+          "service": "WinUSB",
+          "interfaceNumber": 3,
+          "errorCode": 0,
+          "errorText": "正常"
+        },
+        {
+          "instanceId": "USB\\VID_0D28&PID_0204&MI_00\\A&17CC412D&0&0000",
+          "name": "USB 输入设备",
+          "service": "HidUsb",
+          "interfaceNumber": 0,
+          "errorCode": 0,
+          "errorText": "正常"
+        },
+        {
+          "instanceId": "USB\\VID_0D28&PID_0204&MI_01\\A&17CC412D&0&0001",
+          "name": "PowerWriter Serial Port (COM22)",
+          "service": "usbser",
+          "interfaceNumber": 1,
+          "errorCode": 0,
+          "errorText": "正常"
+        }
+      ],
+      "problems": [],
+      "capability": {
+        "blocks": false,
+        "mode": "cmsis-dap",
+        "reason": null,
+        "fix": null
+      },
+      "usable": true
+    }
+  ],
+  "defaults": {},
+  "deviceCount": 29
+}
+

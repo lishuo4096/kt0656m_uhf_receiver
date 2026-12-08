@@ -1,0 +1,67 @@
+Open On-Chip Debugger 0.12.0
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+swd
+adapter speed: 500 kHz
+
+Info : Using CMSIS-DAPv2 interface with VID:PID=0x0d28:0x0204, serial=68D7669158B29F8D73FB24D3C20723F6
+Info : CMSIS-DAP: SWD supported
+Info : CMSIS-DAP: Atomic commands supported
+Info : CMSIS-DAP: Test domain timer supported
+Info : CMSIS-DAP: FW Version = 2.1.0
+Info : CMSIS-DAP: Interface Initialised (SWD)
+Info : SWCLK/TCK = 0 SWDIO/TMS = 1 TDI = 0 TDO = 0 nTRST = 0 nRESET = 1
+Info : CMSIS-DAP: Interface ready
+Info : clock speed 500 kHz
+Info : [py32f071.cpu] Cortex-M0+ r0p1 processor detected
+Info : [py32f071.cpu] target has 4 breakpoints, 2 watchpoints
+Info : starting gdb server for py32f071.cpu on 3333
+Info : Listening on port 3333 for gdb connections
+0
+Info : device id = 0x6188061
+Info : flash size = 128 KB
+flash 'py32f071' found at 0x08000000
+
+[py32f071.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0xf1000000 pc: 0x0800950c msp: 0x20004000
+** Programming Started **
+Info : Padding image section 0 at 0x08007e10 with 240 bytes (bank write end alignment)
+Warn : Adding extra erase range, 0x08007f00 .. 0x08007fff
+Info : Programming addr 0x08000000 success, done 0%.
+Info : Programming addr 0x08000400 success, done 3%.
+Info : Programming addr 0x08000800 success, done 7%.
+Info : Programming addr 0x08000c00 success, done 10%.
+Info : Programming addr 0x08001000 success, done 13%.
+Info : Programming addr 0x08001400 success, done 16%.
+Info : Programming addr 0x08001800 success, done 19%.
+Info : Programming addr 0x08001c00 success, done 22%.
+Info : Programming addr 0x08002000 success, done 25%.
+Info : Programming addr 0x08002400 success, done 29%.
+Info : Programming addr 0x08002800 success, done 32%.
+Info : Programming addr 0x08002c00 success, done 35%.
+Info : Programming addr 0x08003000 success, done 38%.
+Info : Programming addr 0x08003400 success, done 41%.
+Info : Programming addr 0x08003800 success, done 44%.
+Info : Programming addr 0x08003c00 success, done 48%.
+Info : Programming addr 0x08004000 success, done 51%.
+Info : Programming addr 0x08004400 success, done 54%.
+Info : Programming addr 0x08004800 success, done 57%.
+Info : Programming addr 0x08004c00 success, done 60%.
+Info : Programming addr 0x08005000 success, done 63%.
+Info : Programming addr 0x08005400 success, done 66%.
+Info : Programming addr 0x08005800 success, done 70%.
+Info : Programming addr 0x08005c00 success, done 73%.
+Info : Programming addr 0x08006000 success, done 76%.
+Info : Programming addr 0x08006400 success, done 79%.
+Info : Programming addr 0x08006800 success, done 82%.
+Info : Programming addr 0x08006c00 success, done 85%.
+Info : Programming addr 0x08007000 success, done 88%.
+Info : Programming addr 0x08007400 success, done 92%.
+Info : Programming addr 0x08007800 success, done 95%.
+Info : Programming addr 0x08007c00 success, done 98%.
+** Programming Finished **
+** Verify Started **
+** Verified OK **
+0
+shutdown command invoked

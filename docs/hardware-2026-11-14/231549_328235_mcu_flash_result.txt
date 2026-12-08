@@ -1,0 +1,149 @@
+{
+  "ok": true,
+  "message": "目标 ：py32f071  （target/py32f071.cfg，内核以 cfg 为准）\n探针 ：DAPLink (mbed / ARM Ltd)  [0d28:0204]  serial=68D7669158B29F8D73FB24D3C20723F6\n选择 ：按序列号精确命中 DAPLink (mbed / ARM Ltd)\n目标解析：按 cfg 名命中 py32f071\n\n固件：C:/Users/lishuo/Desktop/Vscode/Embedded/EIDE/UHF_MIC_RX/EIDE/build/Debug/UHF_MIC_RX.hex\n格式：hex（88.7 KB）  （自带地址）\n\n=== 烧录前备份 ===\n  备份**没成功**（Error: Offset 0x08000000 is out of range of the flash bank）\n  备份走的是 flash read_bank，约 6.55 秒。\n  不想等就传 backup:false。\n\n=== 烧录 ===\n  device id：0x6188061\n  **没有看到校验成功的那一行** —— 看下面的 Error 原文。\n\n**烧录成功 ≠ 板子在跑。** 收尾命令已经把断点清干净并 `reset run` 了；若是烧完没反应，看 `mcu_help topic:\"flash_ok_but_dead\"`。\n\n=== 判据 ===\n结论  ：[ ok ] 无 Error: 行，退出码 0（无正向证据 —— 对语义为「探测/读取」的操作这是正常的）。\n退出码 ：0\n耗时  ：1.67 s\n\n=== Error 原文 ===\n  （没有 Error 行 —— openocd 的失败常常也返回 0，所以这一行才是真判据。）\n\n=== 诊断 ===\n没有发现异常。\n\n工作目录：C:/Users/lishuo/.codex/skills/codex-mcu-debug/runtime/.run/flash-20261114-151557-002lgc\n收尾命令：catch {foreach a [bp] { rbp $a }}  ;  reset run\n已剥离的环境变量：OPENOCD_SCRIPTS=C:\\Users\\lishuo\\.eide\\tools\\openocd-0.12.0\\scripts（本机 `OPENOCD_SCRIPTS` 被 EIDE 指向自带的 openocd 脚本库，优先级高于 `-s`，必须剥掉才能保证用的是副本自带的脚本）\n（mcu_flash）",
+  "verdict": "无 Error: 行，退出码 0（无正向证据 —— 对语义为「探测/读取」的操作这是正常的）。",
+  "reason": "ok",
+  "code": 0,
+  "durationMs": 1666,
+  "errors": [],
+  "warnings": [],
+  "workdir": "C:\\Users\\lishuo\\.codex\\skills\\codex-mcu-debug\\runtime\\.run\\flash-20261114-151557-002lgc",
+  "argv": [
+    "-s",
+    "C:/Users/lishuo/.codex/skills/codex-mcu-debug/runtime/vendor/openocd/scripts",
+    "-f",
+    "C:/Users/lishuo/.codex/skills/codex-mcu-debug/runtime/vendor/openocd/scripts/interface/cmsis-dap.cfg",
+    "-c",
+    "adapter serial 68D7669158B29F8D73FB24D3C20723F6",
+    "-c",
+    "transport select swd",
+    "-f",
+    "C:/Users/lishuo/.codex/skills/codex-mcu-debug/runtime/vendor/openocd/scripts/target/py32f071.cfg",
+    "-c",
+    "adapter speed 500",
+    "-c",
+    "init",
+    "-c",
+    "halt",
+    "-c",
+    "catch {foreach a [bp] { rbp $a }}",
+    "-c",
+    "flash probe 0",
+    "-c",
+    "program {C:/Users/lishuo/Desktop/Vscode/Embedded/EIDE/UHF_MIC_RX/EIDE/build/Debug/UHF_MIC_RX.hex} verify",
+    "-c",
+    "catch {foreach a [bp] { rbp $a }}",
+    "-c",
+    "reset run",
+    "-c",
+    "shutdown"
+  ],
+  "parsed": {
+    "lines": 68,
+    "errors": [],
+    "warnings": [],
+    "info": [],
+    "targets": [],
+    "targetNames": [
+      "py32f071.cpu"
+    ],
+    "ports": {
+      "gdb": 3333,
+      "gdbTarget": "py32f071.cpu"
+    },
+    "registers": {
+      "xPSR": "0xf1000000"
+    },
+    "flash": {
+      "deviceId": "0x6188061",
+      "bank": {
+        "name": "py32f071",
+        "base": "0x08000000"
+      },
+      "verified": true
+    },
+    "memory": {},
+    "hardware": {
+      "adapterTransport": "SWD",
+      "adapterInit": true,
+      "clockKhz": 500
+    },
+    "notes": []
+  },
+  "footer": "run",
+  "footerCmds": [
+    "catch {foreach a [bp] { rbp $a }}",
+    "reset run"
+  ],
+  "droppedEnv": [
+    "OPENOCD_SCRIPTS=C:\\Users\\lishuo\\.eide\\tools\\openocd-0.12.0\\scripts"
+  ],
+  "target": {
+    "id": "py32f071",
+    "family": "py32",
+    "cfg": "target/py32f071.cfg",
+    "aliases": [
+      "f071"
+    ],
+    "flashKb": 128,
+    "ramKb": 16
+  },
+  "probe": {
+    "vidpid": "0d28:0204",
+    "instanceId": "USB\\VID_0D28&PID_0204\\68D7669158B29F8D73FB24D3C20723F6",
+    "name": "USB Composite Device",
+    "manufacturer": "(标准 USB 主控制器)",
+    "service": "usbccgp",
+    "status": "OK",
+    "errorCode": 0,
+    "errorText": "正常",
+    "kind": "cmsis-dap",
+    "label": "DAPLink (mbed / ARM Ltd)",
+    "interfaceCfg": "interface/cmsis-dap.cfg",
+    "transports": [
+      "swd",
+      "jtag"
+    ],
+    "backend": "hid",
+    "serial": "68D7669158B29F8D73FB24D3C20723F6",
+    "serialUsable": true,
+    "note": "标准 CMSIS-DAP，Windows 上走 hidapi 后端。序列号是 32 位十六进制串，可直接用于 adapter serial。",
+    "children": [
+      {
+        "instanceId": "USB\\VID_0D28&PID_0204&MI_03\\A&17CC412D&0&0003",
+        "name": "#PW_WINUSB_CMSIS-DAP",
+        "service": "WinUSB",
+        "interfaceNumber": 3,
+        "errorCode": 0,
+        "errorText": "正常"
+      },
+      {
+        "instanceId": "USB\\VID_0D28&PID_0204&MI_00\\A&17CC412D&0&0000",
+        "name": "USB 输入设备",
+        "service": "HidUsb",
+        "interfaceNumber": 0,
+        "errorCode": 0,
+        "errorText": "正常"
+      },
+      {
+        "instanceId": "USB\\VID_0D28&PID_0204&MI_01\\A&17CC412D&0&0001",
+        "name": "PowerWriter Serial Port (COM22)",
+        "service": "usbser",
+        "interfaceNumber": 1,
+        "errorCode": 0,
+        "errorText": "正常"
+      }
+    ],
+    "problems": [],
+    "capability": {
+      "blocks": false,
+      "mode": "cmsis-dap",
+      "reason": null,
+      "fix": null
+    },
+    "usable": true
+  },
+  "image": "C:\\Users\\lishuo\\Desktop\\Vscode\\Embedded\\EIDE\\UHF_MIC_RX\\EIDE\\build\\Debug\\UHF_MIC_RX.hex",
+  "backupFile": "C:\\Users\\lishuo\\.codex\\skills\\codex-mcu-debug\\runtime\\backups\\py32f071-before-flash-20261114-231552.bin"
+}
+

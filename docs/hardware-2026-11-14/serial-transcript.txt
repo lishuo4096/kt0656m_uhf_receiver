@@ -1,0 +1,139 @@
+SOURCE 231746_731554_batch.json
+EVT ch=2 PAIR
+EVT ch=2 SCAN
+amp on
+OK amp
+status
+OK audio=ready format=96000/24 amp=1 hp_raw=1 hp_stable=1 rx_overflow=0 tx_overflow=0 uart_errors=0 led_errors=0
+OK ch=1 state=SCAN online=1 enabled=1 uid=0000 freq=662750 idx=0 pilot=0 aux=0 rssi=18 snr=84 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0
+OK ch=2 state=SCAN online=1 enabled=1 uid=0000 freq=661250 idx=0 pilot=0 aux=0 rssi=126 snr=84 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0
+freq 1 660000
+EVT ch=1 FIXED
+OK freq
+freq 2 660000
+EVT ch=2 FIXED
+OK freq
+diag 1
+OK ch=1 id=4B54 rev=11 pll=2D afc=0 sai=26/11/0A irq=0 io_errors=0
+OK diag
+diag 2
+OK ch=2 id=4B54 rev=11 pll=2D afc=0 sai=36/00/09 irq=0 io_errors=0
+OK diag
+
+
+SOURCE 231823_693239_batch.json
+freq 1 630000
+OK freq
+freq 2 630000
+OK freq
+diag 1
+OK ch=1 id=4B54 rev=11 pll=2D afc=0 sai=26/11/0A irq=0 io_errors=0
+OK diag
+diag 2
+OK ch=2 id=4B54 rev=11 pll=2D afc=0 sai=36/00/09 irq=0 io_errors=0
+OK diag
+status
+OK audio=ready format=96000/24 amp=1 hp_raw=1 hp_stable=1 rx_overflow=0 tx_overflow=0 uart_errors=0 led_errors=0
+OK ch=1 state=FIXED online=1 enabled=1 uid=0000 freq=630000 idx=0 pilot=0 aux=0 rssi=18 snr=42 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0
+OK ch=2 state=FIXED online=1 enabled=1 uid=0000 freq=630000 idx=0 pilot=0 aux=0 rssi=18 snr=41 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0
+freq 1 650000
+OK freq
+freq 2 650000
+OK freq
+diag 1
+OK ch=1 id=4B54 rev=11 pll=2D afc=0 sai=26/11/0A irq=0 io_errors=0
+OK diag
+diag 2
+OK ch=2 id=4B54 rev=11 pll=2D afc=0 sai=36/00/09 irq=0 io_errors=0
+OK diag
+status
+OK audio=ready format=96000/24 amp=1 hp_raw=1 hp_stable=1 rx_overflow=0 tx_overflow=0 uart_errors=0 led_errors=0
+OK ch=1 state=FIXED online=1 enabled=1 uid=0000 freq=650000 idx=0 pilot=0 aux=0 rssi=12 snr=41 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0
+OK ch=2 state=FIXED online=1 enabled=1 uid=0000 freq=650000 idx=0 pilot=0 aux=0 rssi=12 snr=44 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0
+freq 1 660000
+OK freq
+freq 2 660000
+OK freq
+diag 1
+OK ch=1 id=4B54 rev=11 pll=2D afc=0 sai=26/11/0A irq=0 io_errors=0
+OK diag
+diag 2
+OK ch=2 id=4B54 rev=11 pll=2D afc=0 sai=36/00/09 irq=0 io_errors=0
+OK diag
+status
+OK audio=ready format=96000/24 amp=1 hp_raw=1 hp_stable=1 rx_overflow=0 tx_overflow=0 uart_errors=0 led_errors=0
+OK ch=1 state=FIXED online=1 enabled=1 uid=0000 freq=660000 idx=0 pilot=0 aux=0 rssi=21 snr=39 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0
+OK ch=2 state=FIXED online=1 enabled=1 uid=0000 freq=660000 idx=0 pilot=0 aux=0 rssi=24 snr=30 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0
+freq 1 670000
+OK freq
+freq 2 670000
+OK freq
+diag 1
+OK ch=1 id=4B54 rev=11 pll=2D afc=0 sai=26/11/0A irq=0 io_errors=0
+OK diag
+diag 2
+OK ch=2 id=4B54 rev=11 pll=2D afc=0 sai=36/00/09 irq=0 io_errors=0
+OK diag
+status
+OK audio=ready format=96000/24 amp=1 hp_raw=1 hp_stable=1 rx_overflow=0 tx_overflow=0 uart_errors=0 led_errors=0
+OK ch=1 state=FIXED online=1 enabled=1 uid=0000 freq=670000 idx=0 pilot=0 aux=0 rssi=12 snr=36 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0
+OK ch=2 state=FIXED online=1 enabled=1 uid=0000 freq=670000 idx=0 pilot=0 aux=0 rssi=12 snr=36 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0
+freq 1 690000
+OK freq
+freq 2 690000
+OK freq
+diag 1
+OK ch=1 id=4B54 rev=11 pll=2D afc=0 sai=26/11/0A irq=0 io_errors=0
+OK diag
+diag 2
+OK ch=2 id=4B54 rev=11 pll=2D afc=0 sai=36/00/09 irq=0 io_errors=0
+OK diag
+status
+OK audio=ready format=96000/24 amp=1 hp_raw=1 hp_stable=1 rx_overflow=0 tx_overflow=0 uart_errors=0 led_errors=0
+OK ch=1 state=FIXED online=1 enabled=1 uid=0000 freq=690000 idx=0 pilot=0 aux=0 rssi=24 snr=85 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0
+OK ch=2 state=FIXED online=1 enabled=1 uid=0000 freq=690000 idx=0 pilot=0 aux=0 rssi=18 snr=65 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0
+freq 1 660000
+OK freq
+freq 2 660000
+OK freq
+diag 1
+OK ch=1 id=4B54 rev=11 pll=2D afc=0 sai=26/11/0A irq=0 io_errors=0
+OK diag
+diag 2
+OK ch=2 id=4B54 rev=11 pll=2D afc=0 sai=36/00/09 irq=0 io_errors=0
+OK diag
+status
+OK audio=ready format=96000/24 amp=1 hp_raw=1 hp_stable=1 rx_overflow=0 tx_overflow=0 uart_errors=0 led_errors=0
+OK ch=1 state=FIXED online=1 enabled=1 uid=0000 freq=660000 idx=0 pilot=0 aux=0 rssi=21 snr=38 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0
+OK ch=2 state=FIXED online=1 enabled=1 uid=0000 freq=660000 idx=0 pilot=0 aux=0 rssi=24 snr=31 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0
+
+
+SOURCE 232100_211430_batch.json
+reg read 1 0x45
+OK reg ch=1 address=0x0045 value=0xA1
+OK reg
+reg read 1 0x46
+OK reg ch=1 address=0x0046 value=0x22
+OK reg
+reg read 1 0x47
+OK reg ch=1 address=0x0047 value=0x00
+OK reg
+reg read 2 0x45
+OK reg ch=2 address=0x0045 value=0xA1
+OK reg
+reg read 2 0x46
+OK reg ch=2 address=0x0046 value=0x22
+OK reg
+reg read 2 0x47
+OK reg ch=2 address=0x0047 value=0x00
+OK reg
+diag 1
+OK ch=1 id=4B54 rev=11 pll=2D afc=0 sai=26/11/0A irq=0 io_errors=0
+OK diag
+diag 2
+OK ch=2 id=4B54 rev=11 pll=2D afc=0 sai=36/00/09 irq=0 io_errors=0
+OK diag
+status
+OK audio=ready format=96000/24 amp=1 hp_raw=1 hp_stable=1 rx_overflow=0 tx_overflow=0 uart_errors=0 led_errors=0
+OK ch=1 state=FIXED online=1 enabled=1 uid=0000 freq=660000 idx=0 pilot=0 aux=0 rssi=24 snr=34 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0
+OK ch=2 state=FIXED online=1 enabled=1 uid=0000 freq=660000 idx=0 pilot=0 aux=0 rssi=27 snr=37 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0

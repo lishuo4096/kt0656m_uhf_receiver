@@ -1,0 +1,25 @@
+# Build outputs & compiler intermediates
+EIDE/build/
+EIDE/.eide/log/
+*.o
+*.d
+*.su
+*.dep
+*.lst
+*.tmp
+*.bak
+*.log
+
+# Large debug ELF in dist (keep ready-to-flash .hex/.bin and .exe)
+dist/*.elf
+
+# Python & IDE
+__pycache__/
+*.pyc
+.vscode/
+
+# Local secrets / environment
+.env
+*.pem
+*.key
+token.json

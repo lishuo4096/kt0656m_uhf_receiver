@@ -1,0 +1,31 @@
+Open On-Chip Debugger 0.12.0
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+swd
+adapter speed: 500 kHz
+
+Info : Using CMSIS-DAPv2 interface with VID:PID=0x0d28:0x0204, serial=68D7669158B29F8D73FB24D3C20723F6
+Info : CMSIS-DAP: SWD supported
+Info : CMSIS-DAP: Atomic commands supported
+Info : CMSIS-DAP: Test domain timer supported
+Info : CMSIS-DAP: FW Version = 2.1.0
+Info : CMSIS-DAP: Interface Initialised (SWD)
+Info : SWCLK/TCK = 0 SWDIO/TMS = 1 TDI = 0 TDO = 0 nTRST = 0 nRESET = 1
+Info : CMSIS-DAP: Interface ready
+Info : clock speed 500 kHz
+Info : [py32f071.cpu] Cortex-M0+ r0p1 processor detected
+Info : [py32f071.cpu] target has 4 breakpoints, 2 watchpoints
+Info : starting gdb server for py32f071.cpu on 3333
+Info : Listening on port 3333 for gdb connections
+[py32f071.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x81000000 pc: 0x08002bcc msp: 0x20003fb8
+0
+0x50000000: e86bed0a 
+
+0x50000014: 00000810 
+
+Info : Listening on port 6666 for tcl connections
+Info : Listening on port 4444 for telnet connections
+Info : accepting 'tcl' connection on tcp/6666
+shutdown command invoked

@@ -1,0 +1,16 @@
+[
+  {"name":"mcu_ocd","arguments":{"target":"py32f071","probe":"68D7669158B29F8D73FB24D3C20723F6","speed":500,"footer":"none","cmds":["halt","catch {foreach a [bp] { rbp $a }}","mdw 0x50000000 1","mdw 0x50000014 1","resume","shutdown"]}},
+  {"name":"mcu_serial_open","arguments":{"port":"COM22","baud":115200}},
+  {"name":"mcu_serial_tx","arguments":{"port":"COM22","text":"reg read 1 0x45","newline":"crlf"}},
+  {"name":"mcu_serial_tx","arguments":{"port":"COM22","text":"reg read 1 0x46","newline":"crlf"}},
+  {"name":"mcu_serial_tx","arguments":{"port":"COM22","text":"reg read 1 0x47","newline":"crlf"}},
+  {"name":"mcu_serial_tx","arguments":{"port":"COM22","text":"reg read 2 0x45","newline":"crlf"}},
+  {"name":"mcu_serial_tx","arguments":{"port":"COM22","text":"reg read 2 0x46","newline":"crlf"}},
+  {"name":"mcu_serial_tx","arguments":{"port":"COM22","text":"reg read 2 0x47","newline":"crlf"}},
+  {"name":"mcu_serial_rx","arguments":{"port":"COM22","timeoutMs":8000,"maxText":5000}},
+  {"name":"mcu_serial_tx","arguments":{"port":"COM22","text":"diag 1","newline":"crlf"}},
+  {"name":"mcu_serial_tx","arguments":{"port":"COM22","text":"diag 2","newline":"crlf"}},
+  {"name":"mcu_serial_tx","arguments":{"port":"COM22","text":"status","newline":"crlf"}},
+  {"name":"mcu_serial_rx","arguments":{"port":"COM22","timeoutMs":1000,"maxText":5000}},
+  {"name":"mcu_serial_close","arguments":{"port":"COM22"}}
+]

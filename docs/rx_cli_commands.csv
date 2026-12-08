@@ -1,0 +1,25 @@
+﻿分类,命令,语法,参数说明与范围,是否自动写Flash,功能说明,典型返回/输出格式,示例
+基础信息,help,help,无,否,打印全部可用串口 CLI 命令摘要,5 行 OK help: ...,help
+基础信息,version,version,无,否,查询固件版本号、编译时间与 MCU 复位原因寄存器值,OK UHF_MIC_RX 1.0 build=<DATE> <TIME> reset=0x<HEX>,version
+状态监控,status,status,无,否,打印系统音频/功放/耳机/串口错误汇总，以及 CH1/CH2 状态、UID、频点、导频、AUX、RSSI、SNR、电量、音量、静音与错误计数,1 行系统 OK audio=... + 2 行 OK ch=1/2 state=...,status
+状态监控,watch,watch <100..60000|off>,周期(ms): 100..60000；或 off 关闭,否,按指定毫秒周期定时自动输出 status，传 off 停止周期输出,OK watch（随后周期打印 status）,watch 500
+扫频与配对,scan,scan <1|2|all>,通道: 1 / 2 / all,否,取消当前调谐并启动对应通道扫频（已绑定优先 16 频点快速回连 RX_RECOVER，未绑定或重复绑定直接全频段分半段盲扫 RX_SCAN）,OK scan（通道未启用时返回 ERR scan failed）,scan all
+扫频与配对,bindings,bindings,无,否,查看 CH1/CH2 当前运行态绑定的发射机 UID、VID 与频点索引 idx,2 行 OK ch=<1|2> uid=<HEX4> vid=<HEX4> idx=<0..15>,bindings
+扫频与配对,forget,forget <1|2|all>,通道: 1 / 2 / all,是（立即保存）,清除指定通道绑定（uid/vid/idx 归零）、立即触发全频段冷扫并自动写回 Flash 配置区,OK forget（写 Flash 失败返回 ERR forget failed）,forget all
+通道与射频,freq,freq <ch> <630000..690000>,ch: 1|2；频率(kHz): 630000..690000（支持十进制或 0x 十六进制）,否,进入定频诊断模式 RX_FIXED，执行 FullTune 锁定到指定 kHz 频点（该模式下保持静音，不进入 LOCK）,EVT ch=<ch> FIXED + OK freq,freq 1 686100
+通道与射频,channel,channel <ch> <on|off>,ch: 1|2；开关: on|off,否（需 save）,启用或禁用指定接收通道（off 进入 RX_OFF 并静音，on 自动重新扫描或重连离线芯片）,OK channel,channel 2 off
+音频与功放,volume,volume <ch> <0..31>,ch: 1|2；音量档位: 0..31（默认 31）,否（需 save）,设置指定通道数字音量（实际输出受 LOCK、本地静音与远端静音门控）,OK volume,volume 1 28
+音频与功放,mute,mute <ch> <on|off>,ch: 1|2；开关: on|off,否（需 save）,切换指定通道本地静音（独立于话筒端 remote_mute，话筒恢复发射不会解除本地静音）,OK mute,mute 1 on
+音频与功放,amp,amp <on|off|auto>,模式: on(1 常开) / off(0 常关) / auto(2 自动),否（需 save）,控制 ES9601 耳放使能引脚 PA4（auto 模式下任一通道处于 LOCK 且未静音时自动拉高开启）,OK amp,amp auto
+音频与功放,audio,audio <rate> <bits>,仅支持 96000 24 或 48000 16,否（需 save）,切换双片 KT0656M 主从 I2S/SAI 采样率与位宽（先静默两路并关闭串行器，再从机先于主机重建 SAI）,OK audio（非法组合或总线错误返回 ERR audio failed）,audio 48000 16
+指示灯,led brightness,led brightness <0..255>,全局亮度: 0..255（默认 32）,否（需 save）,调整接收机 2 颗 SK6812MINI-HS（PA6/TIM3_CH1）状态灯最大亮度,OK led,led brightness 64
+指示灯,led test,led test,无,否,触发接收机板载 RGB LED 自检动画,OK led,led test
+硬件诊断,diag,diag <ch>,ch: 1|2,否,读取指定 KT0656M 芯片 ID(0x192/0x193)、版本(0x10F)、PLL(0x61)、AFC(0x219)、SAI(0x50..0x52)、中断次数与 I2C 错误数,OK ch=<ch> id=4B54 rev=<HEX> pll=<HEX> afc=<INT> sai=XX/XX/XX irq=<N> io_errors=<N> + OK diag,diag 1
+硬件诊断,reg read,reg read <ch> <addr>,ch: 1|2；addr: 0x0000..0x02FF（十进制或 0x 十六进制）,否,只读指定 KT0656M 任意寄存器 1 字节（通道 busy 调谐中会拒绝返回 ERR reg failed，防止破坏芯片状态）,OK reg ch=<ch> address=0x<HEX4> value=0x<HEX2> + OK reg,reg read 1 0x0209
+硬件诊断,hp,hp,无,否,查询耳机插入检测引脚 PA3 的原始电平与 30 ms 消抖后稳定电平,OK hp raw=<0|1> stable=<0|1> polarity=unconfirmed debounce_ms=30,hp
+配置与系统,save,save,无,是（写双页配置区）,将当前通道绑定、音量、本地静音、使能状态、LED 亮度、耳放模式与音频格式写入 0x0801FE00 双页交替 Flash 配置区,OK save（写失败返回 ERR save failed）,save
+配置与系统,defaults,defaults,无,否（内部 forget 会落盘）,恢复出厂默认：清除双通道绑定、音量 31、取消静音、启用双通道、亮度 32、amp=auto、audio=96000/24,OK defaults,defaults
+配置与系统,reboot,reboot,无,否,延迟 250 ms 且等待串口发送缓冲排空后执行 NVIC_SystemReset() 软重启,OK reboot（随后输出开机 banner）,reboot
+异步事件,EVT 状态变更,(主动上报),ch: 1|2；状态: PARK/BOOT/SCAN/FINE/PAIR/VERIFY/LOCK/HOLD/RECOVER/FIXED/OFF,否,任一接收通道状态机切换时主动输出事件行,EVT ch=<1|2> <STATE>,EVT ch=1 LOCK
+异步事件,EVT 耳机检测,(主动上报),stable: 0|1（30 ms 消抖）,否,PA3 耳机检测稳定电平变化时主动输出事件行,EVT hp stable=<0|1>,EVT hp stable=1
+通用约定,串口参数与报错,UART4 115200 8N1,行长上限 127 字节；支持 CR/LF/CRLF；支持 Backspace/DEL 回显；空格/Tab 分隔最多 5 个 token,否,语法错返回 ERR syntax; type help；参数过多返回 ERR arguments；行超长或非法字符返回 ERR line-discarded；串口溢出返回 ERR rx-data-lost; resend line,OK ... / ERR ... / EVT ...,status\r\n

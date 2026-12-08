@@ -1,0 +1,397 @@
+[
+  {
+    "request": {
+      "name": "mcu_ocd",
+      "arguments": {
+        "target": "py32f071",
+        "probe": "68D7669158B29F8D73FB24D3C20723F6",
+        "speed": 500,
+        "footer": "none",
+        "cmds": [
+          "halt",
+          "catch {foreach a [bp] { rbp $a }}",
+          "mdw 0x50000000 1",
+          "mdw 0x50000014 1",
+          "resume"
+        ]
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "=== 实际执行的命令行 ===\n  -s\n    \"C:/Users/lishuo/.codex/skills/codex-mcu-debug/runtime/vendor/openocd/scripts\"\n    -f\n    \"C:/Users/lishuo/.codex/skills/codex-mcu-debug/runtime/vendor/openocd/scripts/interface/cmsis-dap.cfg\"\n    -c\n    \"adapter serial 68D7669158B29F8D73FB24D3C20723F6\"\n    -c\n    \"transport select swd\"\n    -f\n    \"C:/Users/lishuo/.codex/skills/codex-mcu-debug/runtime/vendor/openocd/scripts/target/py32f071.cfg\"\n    -c\n    \"adapter speed 500\"\n    -c\n    \"init\"\n    -c\n    \"halt\"\n    -c\n    \"halt\"\n    -c\n    \"catch {foreach a [bp] { rbp $a }}\"\n    -c\n    \"mdw 0x50000000 1\"\n    -c\n    \"mdw 0x50000014 1\"\n    -c\n    \"resume\"\n\n=== 原始输出 ===\n  Open On-Chip Debugger 0.12.0\n  Licensed under GNU GPL v2\n  For bug reports, read\n  \thttp://openocd.org/doc/doxygen/bugs.html\n  swd\n  adapter speed: 500 kHz\n  Info : Using CMSIS-DAPv2 interface with VID:PID=0x0d28:0x0204, serial=68D7669158B29F8D73FB24D3C20723F6\n  Info : CMSIS-DAP: SWD supported\n  Info : CMSIS-DAP: Atomic commands supported\n  Info : CMSIS-DAP: Test domain timer supported\n  Info : CMSIS-DAP: FW Version = 2.1.0\n  Info : CMSIS-DAP: Interface Initialised (SWD)\n  Info : SWCLK/TCK = 0 SWDIO/TMS = 1 TDI = 0 TDO = 0 nTRST = 0 nRESET = 1\n  Info : CMSIS-DAP: Interface ready\n  Info : clock speed 500 kHz\n  Info : [py32f071.cpu] Cortex-M0+ r0p1 processor detected\n  Info : [py32f071.cpu] target has 4 breakpoints, 2 watchpoints\n  Info : starting gdb server for py32f071.cpu on 3333\n  Info : Listening on port 3333 for gdb connections\n  [py32f071.cpu] halted due to debug-request, current mode: Thread \n  xPSR: 0x81000000 pc: 0x08002bcc msp: 0x20003fb8\n  0\n  0x50000000: e86bed0a \n  0x50000014: 00000810 \n  Info : Listening on port 6666 for tcl connections\n  Info : Listening on port 4444 for telnet connections\n  Info : accepting 'tcl' connection on tcp/6666\n  shutdown command invoked\n\n本次收尾：footer=none（无）\n\n=== 判据 ===\n结论  ：[ ok ] 无 Error: 行，退出码 0（无正向证据 —— 对语义为「探测/读取」的操作这是正常的）。\n退出码 ：0\n耗时  ：95.09 s\n\n=== Error 原文 ===\n  （没有 Error 行 —— openocd 的失败常常也返回 0，所以这一行才是真判据。）\n\n=== 诊断 ===\n没有发现异常。\n\n工作目录：C:/Users/lishuo/.codex/skills/codex-mcu-debug/runtime/.run/ocd-raw-20261114-151919-001cxi\n收尾命令：(无)\n已剥离的环境变量：OPENOCD_SCRIPTS=C:\\Users\\lishuo\\.eide\\tools\\openocd-0.12.0\\scripts（本机 `OPENOCD_SCRIPTS` 被 EIDE 指向自带的 openocd 脚本库，优先级高于 `-s`，必须剥掉才能保证用的是副本自带的脚本）\n（mcu_ocd）",
+      "verdict": "无 Error: 行，退出码 0（无正向证据 —— 对语义为「探测/读取」的操作这是正常的）。",
+      "reason": "ok",
+      "code": 0,
+      "durationMs": 95088,
+      "errors": [],
+      "warnings": [],
+      "workdir": "C:\\Users\\lishuo\\.codex\\skills\\codex-mcu-debug\\runtime\\.run\\ocd-raw-20261114-151919-001cxi",
+      "argv": [
+        "-s",
+        "C:/Users/lishuo/.codex/skills/codex-mcu-debug/runtime/vendor/openocd/scripts",
+        "-f",
+        "C:/Users/lishuo/.codex/skills/codex-mcu-debug/runtime/vendor/openocd/scripts/interface/cmsis-dap.cfg",
+        "-c",
+        "adapter serial 68D7669158B29F8D73FB24D3C20723F6",
+        "-c",
+        "transport select swd",
+        "-f",
+        "C:/Users/lishuo/.codex/skills/codex-mcu-debug/runtime/vendor/openocd/scripts/target/py32f071.cfg",
+        "-c",
+        "adapter speed 500",
+        "-c",
+        "init",
+        "-c",
+        "halt",
+        "-c",
+        "halt",
+        "-c",
+        "catch {foreach a [bp] { rbp $a }}",
+        "-c",
+        "mdw 0x50000000 1",
+        "-c",
+        "mdw 0x50000014 1",
+        "-c",
+        "resume"
+      ],
+      "parsed": {
+        "lines": 32,
+        "errors": [],
+        "warnings": [],
+        "info": [],
+        "targets": [],
+        "targetNames": [
+          "py32f071.cpu"
+        ],
+        "ports": {
+          "gdb": 3333,
+          "gdbTarget": "py32f071.cpu",
+          "tcl": 6666,
+          "telnet": 4444
+        },
+        "registers": {
+          "xPSR": "0x81000000",
+          "0x50000014": "00000810"
+        },
+        "flash": {},
+        "memory": {
+          "0x50000000": "e86bed0a",
+          "0x50000014": "00000810"
+        },
+        "hardware": {
+          "adapterTransport": "SWD",
+          "adapterInit": true,
+          "clockKhz": 500
+        },
+        "notes": []
+      },
+      "footer": null,
+      "footerCmds": [],
+      "droppedEnv": [
+        "OPENOCD_SCRIPTS=C:\\Users\\lishuo\\.eide\\tools\\openocd-0.12.0\\scripts"
+      ],
+      "target": {
+        "id": "py32f071",
+        "family": "py32",
+        "cfg": "target/py32f071.cfg",
+        "aliases": [
+          "f071"
+        ],
+        "flashKb": 128,
+        "ramKb": 16
+      },
+      "probe": {
+        "vidpid": "0d28:0204",
+        "instanceId": "USB\\VID_0D28&PID_0204\\68D7669158B29F8D73FB24D3C20723F6",
+        "name": "USB Composite Device",
+        "manufacturer": "(标准 USB 主控制器)",
+        "service": "usbccgp",
+        "status": "OK",
+        "errorCode": 0,
+        "errorText": "正常",
+        "kind": "cmsis-dap",
+        "label": "DAPLink (mbed / ARM Ltd)",
+        "interfaceCfg": "interface/cmsis-dap.cfg",
+        "transports": [
+          "swd",
+          "jtag"
+        ],
+        "backend": "hid",
+        "serial": "68D7669158B29F8D73FB24D3C20723F6",
+        "serialUsable": true,
+        "note": "标准 CMSIS-DAP，Windows 上走 hidapi 后端。序列号是 32 位十六进制串，可直接用于 adapter serial。",
+        "children": [
+          {
+            "instanceId": "USB\\VID_0D28&PID_0204&MI_03\\A&17CC412D&0&0003",
+            "name": "#PW_WINUSB_CMSIS-DAP",
+            "service": "WinUSB",
+            "interfaceNumber": 3,
+            "errorCode": 0,
+            "errorText": "正常"
+          },
+          {
+            "instanceId": "USB\\VID_0D28&PID_0204&MI_00\\A&17CC412D&0&0000",
+            "name": "USB 输入设备",
+            "service": "HidUsb",
+            "interfaceNumber": 0,
+            "errorCode": 0,
+            "errorText": "正常"
+          },
+          {
+            "instanceId": "USB\\VID_0D28&PID_0204&MI_01\\A&17CC412D&0&0001",
+            "name": "PowerWriter Serial Port (COM22)",
+            "service": "usbser",
+            "interfaceNumber": 1,
+            "errorCode": 0,
+            "errorText": "正常"
+          }
+        ],
+        "problems": [],
+        "capability": {
+          "blocks": false,
+          "mode": "cmsis-dap",
+          "reason": null,
+          "fix": null
+        },
+        "usable": true
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_open",
+      "arguments": {
+        "port": "COM22",
+        "baud": 115200
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已打开 COM22：115200 8N1\nDTR=false  RTS=false（默认都不拉 —— 板子的自动复位电路若把 DTR 接 RESET，拉了会把目标按住）\n设备：PowerWriter Serial Port [0d28:0204]  ARM / mbed / DAPLink 的 CDC 串口\n句柄留在宿主进程里（pid 22776），后续 tx/rx 直接复用。\n\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:2000` 看目标在说什么。",
+      "open": {
+        "ok": true,
+        "rts": false,
+        "baud": 115200,
+        "port": "COM22",
+        "dtr": false,
+        "id": "1",
+        "dataBits": 8,
+        "parity": "None",
+        "stopBits": "One"
+      },
+      "device": {
+        "port": "COM22",
+        "label": "PowerWriter Serial Port",
+        "service": "usbser",
+        "manufacturer": "ICWORKSHOP Technology (Shenzhen) Co., Ltd.",
+        "instanceId": "USB\\VID_0D28&PID_0204&MI_01\\A&17CC412D&0&0001",
+        "status": "OK",
+        "vidpid": "0d28:0204",
+        "vid": "0d28",
+        "pid": "0204",
+        "kind": "usb",
+        "vendor": "ARM / mbed",
+        "bridge": "DAPLink 的 CDC 串口",
+        "note": "DAPLink 复合设备里的串口子接口。**驱动不正常时它根本不会出现**（要装 mbedserial 驱动）。"
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "reg read 1 0x45",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：17 字节  \"reg read 1 0x45\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 17,
+      "sent": "reg read 1 0x45\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "reg read 1 0x46",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：17 字节  \"reg read 1 0x46\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 17,
+      "sent": "reg read 1 0x46\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "reg read 1 0x47",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：17 字节  \"reg read 1 0x47\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 17,
+      "sent": "reg read 1 0x47\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "reg read 2 0x45",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：17 字节  \"reg read 2 0x45\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 17,
+      "sent": "reg read 2 0x45\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "reg read 2 0x46",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：17 字节  \"reg read 2 0x46\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 17,
+      "sent": "reg read 2 0x46\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "reg read 2 0x47",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：17 字节  \"reg read 2 0x47\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 17,
+      "sent": "reg read 2 0x47\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_rx",
+      "arguments": {
+        "port": "COM22",
+        "timeoutMs": 8000,
+        "maxText": 5000
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "读 COM22：2 轮，1240 ms 窗口\n384 字节（等了 1240 ms）\n文本（不可打印字符保持原样，控制字符已转义）：\nreg read 1 0x45\\r\nOK reg ch=1 address=0x0045 value=0xA1\\r\nOK reg\\r\nreg read 1 0x46\\r\nOK reg ch=1 address=0x0046 value=0x22\\r\nOK reg\\r\nreg read 1 0x47\\r\nOK reg ch=1 address=0x0047 value=0x00\\r\nOK reg\\r\nreg read 2 0x45\\r\nOK reg ch=2 address=0x0045 value=0xA1\\r\nOK reg\\r\nreg read 2 0x46\\r\nOK reg ch=2 address=0x0046 value=0x22\\r\nOK reg\\r\nreg read 2 0x47\\r\nOK reg ch=2 address=0x0047 value=0x00\\r\nOK reg\\r\n",
+      "bytes": 384,
+      "text": "reg read 1 0x45\r\nOK reg ch=1 address=0x0045 value=0xA1\r\nOK reg\r\nreg read 1 0x46\r\nOK reg ch=1 address=0x0046 value=0x22\r\nOK reg\r\nreg read 1 0x47\r\nOK reg ch=1 address=0x0047 value=0x00\r\nOK reg\r\nreg read 2 0x45\r\nOK reg ch=2 address=0x0045 value=0xA1\r\nOK reg\r\nreg read 2 0x46\r\nOK reg ch=2 address=0x0046 value=0x22\r\nOK reg\r\nreg read 2 0x47\r\nOK reg ch=2 address=0x0047 value=0x00\r\nOK reg\r\n",
+      "rounds": 2,
+      "hitUntil": false,
+      "waitedMs": 1240
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "diag 1",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：8 字节  \"diag 1\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 8,
+      "sent": "diag 1\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "diag 2",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：8 字节  \"diag 2\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 8,
+      "sent": "diag 2\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_tx",
+      "arguments": {
+        "port": "COM22",
+        "text": "status",
+        "newline": "crlf"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已写入 COM22：8 字节  \"status\\\\r\\n\"\n下一步：`mcu_serial_rx port:\"COM22\" timeoutMs:1500` 看有没有回显。**没有回显不等于没写进去** —— 串口是单向可观测的：能确认的只有「写成功了」。",
+      "wrote": 8,
+      "sent": "status\r\n"
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_rx",
+      "arguments": {
+        "port": "COM22",
+        "timeoutMs": 1000,
+        "maxText": 5000
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "读 COM22：2 轮，983 ms 窗口\n646 字节（等了 983 ms）\n文本（不可打印字符保持原样，控制字符已转义）：\ndiag 1\\r\nOK ch=1 id=4B54 rev=11 pll=2D afc=0 sai=26/11/0A irq=0 io_errors=0\\r\nOK diag\\r\ndiag 2\\r\nOK ch=2 id=4B54 rev=11 pll=2D afc=0 sai=36/00/09 irq=0 io_errors=0\\r\nOK diag\\r\nstatus\\r\nOK audio=ready format=96000/24 amp=1 hp_raw=1 hp_stable=1 rx_overflow=0 tx_overflow=0 uart_errors=0 led_errors=0\\r\nOK ch=1 state=FIXED online=1 enabled=1 uid=0000 freq=660000 idx=0 pilot=0 aux=0 rssi=24 snr=34 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0\\r\nOK ch=2 state=FIXED online=1 enabled=1 uid=0000 freq=660000 idx=0 pilot=0 aux=0 rssi=27 snr=37 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0\\r\n",
+      "bytes": 646,
+      "text": "diag 1\r\nOK ch=1 id=4B54 rev=11 pll=2D afc=0 sai=26/11/0A irq=0 io_errors=0\r\nOK diag\r\ndiag 2\r\nOK ch=2 id=4B54 rev=11 pll=2D afc=0 sai=36/00/09 irq=0 io_errors=0\r\nOK diag\r\nstatus\r\nOK audio=ready format=96000/24 amp=1 hp_raw=1 hp_stable=1 rx_overflow=0 tx_overflow=0 uart_errors=0 led_errors=0\r\nOK ch=1 state=FIXED online=1 enabled=1 uid=0000 freq=660000 idx=0 pilot=0 aux=0 rssi=24 snr=34 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0\r\nOK ch=2 state=FIXED online=1 enabled=1 uid=0000 freq=660000 idx=0 pilot=0 aux=0 rssi=27 snr=37 peak=0 batt_mv=0 volume=31 mute=0 remote_mute=0 busy=0 io_errors=0 tune_errors=0\r\n",
+      "rounds": 2,
+      "hitUntil": false,
+      "waitedMs": 983
+    }
+  },
+  {
+    "request": {
+      "name": "mcu_serial_close",
+      "arguments": {
+        "port": "COM22"
+      }
+    },
+    "response": {
+      "ok": true,
+      "message": "已关闭：COM22\n宿主里已没有打开的口 —— 空闲 20 分钟后它会自己退出，也可以用 `action:\"shutdown\"` 立刻收掉。",
+      "closed": [
+        "COM22"
+      ],
+      "open": []
+    }
+  }
+]
